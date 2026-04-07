@@ -1,0 +1,33 @@
+{
+  "name": "@13axiom/race-widget",
+  "version": "1.0.0",
+  "description": "Web Component widget for displaying running race calendars (SPb & Cyprus)",
+  "main": "dist/race-widget.js",
+  "module": "dist/race-widget.esm.js",
+  "files": [
+    "dist/",
+    "src/"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "postbuild": "[ -d ../weather-ui/public ] && cp dist/race-widget.js ../weather-ui/public/race-widget.js && echo '✅ Copied to weather-ui/public/' || true",
+    "dev": "node build.mjs --watch",
+    "test": "node --experimental-vm-modules node_modules/.bin/jest",
+    "lint": "eslint src/",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "web-component",
+    "running",
+    "races",
+    "calendar",
+    "widget"
+  ],
+  "author": "13axiom",
+  "license": "MIT",
+  "devDependencies": {
+    "esbuild": "^0.20.2",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  }
+}

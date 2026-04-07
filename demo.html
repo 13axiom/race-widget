@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>race-widget demo</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background: #0a0a0f;
+      font-family: sans-serif;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .column { display: flex; flex-direction: column; gap: 24px; width: 360px; }
+    h2 { color: #94a3b8; font-size: 13px; margin-bottom: -16px; }
+  </style>
+</head>
+<body>
+
+  <!-- Before running this demo:
+       1. Start races-api:  go run ./cmd/server/...  (in races-api folder)
+       2. Build widget:     npm run build  (in race-widget folder)
+       3. Open this file in a browser (use a local server, e.g. npx serve .)
+  -->
+
+  <div class="column">
+    <h2>All regions · dark theme</h2>
+    <race-calendar
+      api-url="http://localhost:8081"
+      api-key="7aa3b3003afe399ee2d3338ad05a3dd6d5ab4c91ad12a048c2148e6d3bb6fc1d"
+      limit="8"
+    ></race-calendar>
+  </div>
+
+  <div class="column">
+    <h2>St. Petersburg only · dark</h2>
+    <race-calendar
+      api-url="http://localhost:8081"
+      api-key="7aa3b3003afe399ee2d3338ad05a3dd6d5ab4c91ad12a048c2148e6d3bb6fc1d"
+      region="spb"
+      limit="5"
+    ></race-calendar>
+
+    <h2>Cyprus only · light theme</h2>
+    <race-calendar
+      api-url="http://localhost:8081"
+      api-key="7aa3b3003afe399ee2d3338ad05a3dd6d5ab4c91ad12a048c2148e6d3bb6fc1d"
+      region="cyprus"
+      limit="5"
+      theme="light"
+    ></race-calendar>
+  </div>
+
+  <!-- Load the widget bundle -->
+  <script src="dist/race-widget.js"></script>
+</body>
+</html>
